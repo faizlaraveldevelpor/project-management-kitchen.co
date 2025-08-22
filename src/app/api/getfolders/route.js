@@ -8,8 +8,12 @@ export async function GET(req) {
     if (cookieCompare=="your are not login") {
           return NextResponse.json({success:false,"message":"your are not login"})
     }
-  let folder=  await FolderModel.find({creater:cookieCompare?.id}).populate({path:"child"})
- console.log(folder);
- 
+    let populatedFolders
+  var folder=  await FolderModel.find({creater:cookieCompare?.id})
+
+
+
+  
+  
       return NextResponse.json({success:true,"message":"folder get",folder})
 }

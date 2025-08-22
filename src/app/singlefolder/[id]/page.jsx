@@ -4,8 +4,8 @@ import Sidebar  from '../../../components/Sidebar'
 import React, { useEffect } from 'react'
 import RigthSideHomePage from '@/components/RigthSideHomePage'
 import { useSelector } from 'react-redux'
-import { Container, File } from 'lucide-react'
-import { useGetBoardMutation, useGetfoldersQuery, useLoginUserMutation, useLogoutUserMutation, useRecentItemsQuery } from '@/Config/redux/api'
+import { Container, File, Folder } from 'lucide-react'
+import { useGetBoardMutation, useGetfoldersQuery, useLoginUserMutation, useLogoutUserMutation, useRecentItemsQuery, useSinglefolderMutation } from '@/Config/redux/api'
 import { useRouter } from 'next/navigation'
 import {
   Table,
@@ -34,8 +34,12 @@ import {
 } from "@/components/ui/dropdown-menu"
 import moment from 'moment'
 import CreateFolder from '@/components/ModelsFrontend/CreateFolder'
+import CreateBoardModule from '@/components/ModelsFrontend/CreateBoardModule'
+import CreateDocomentModel from '@/components/ModelsFrontend/CreateDocomentModel'
 function page({params}) {
     
+  console.log(params?.id?.split("-"));
+  
     
     let router=useRouter()
    let LoginUser=useSelector((state)=>state?.UserSlice?.LoginUserInitialState)
@@ -44,7 +48,16 @@ function page({params}) {
   
    
   //  let [GetBoardApiFnc,{data}]= useGetBoardMutation()
+let [SingleFolderFnc,{data}]=useSinglefolderMutation()
 
+console.log(data);
+
+useEffect(()=>{
+  let form=new FormData()
+  form.append("id",params?.id?.split("-")[1])
+  form.append("parentFolderID",params?.id?.split("-")[0])
+  SingleFolderFnc(form)
+},[])
 
 
  let [logoutApiFnc,{data:LogoutData}]=useLogoutUserMutation()
@@ -102,7 +115,7 @@ function page({params}) {
         <div className='px-12 '>
          <div className='flex items-center gap-x-2'>
           <Container className='size-5'/>
-          <h2>Folders</h2>
+          <h2>{data?.folder?.name}</h2>
          </div>
     
          <div className='mt-4 flex items-center gap-x-3 justify-between'>
@@ -111,53 +124,103 @@ function page({params}) {
           <Button className={`w-[80px] cursor-pointer h-[27px] `}>Search</Button>
        
  </div>
-           <div className='cursor-pointer'>
-          <CreateFolder id={params?.id}/>
+           <div className='cursor-pointer flex gap-x-5 items-center'>
+            <span className='hover:scale-[1.1] duration-300'>
+<CreateDocomentModel folderID={params?.id?.split("-")[1]}/>
+            </span>
+            <span className='hover:scale-[1.1] duration-300'>
+
+            <CreateBoardModule folderID={params?.id?.split("-")[1]}/>
+            </span>
+            <span className='hover:scale-[1.1] duration-300'>
+
+          <CreateFolder id={params?.id?.split("-")[1]} parentFolderID={params?.id?.split("-")[0]} />
+            </span>
+          <Button className={`bg-white h-fit m-0 p-0 text-[13px] font-semibold mt-[4px] text-black hover:bg-white cursor-pointer shadow-none hover:scale-[1.1]`}>Delete Folder</Button>
            </div>
          </div>
          {
-        //   data?.docoment?.length==0?<>
-        //   <h3 className='text-center mt-20'>Not created any Document</h3>
-        //   </>:
+      
          
-            //   <Table className={`mt-10`}>
-            //           <TableHeader>
-            //        <TableRow>
-            //          <TableHead className="">Recent Items</TableHead>
-            //          <TableHead>Kind</TableHead>
-            //          <TableHead>Visibility</TableHead>
-            //          <TableHead className="">Created</TableHead>
-            //        </TableRow>
-            //      </TableHeader>
-            //        {/* <div className='mt-20 flex  gap-x-32 '>
-            //          <span className=''><h3>Recent Items</h3></span>
-            //          <span className=''><h3>Kind</h3></span>
-            //          <span className=''><h3>Visibility</h3></span>
-            //          <span className=''><h3>Created</h3></span>
-            //        </div> */}
-            //        {/* <div className='h-[200px] overflow-y-scroll pb-10 '> */}
-            //        {
-            //          data?.docoment?.map?.((data,i)=>{
-            //            return(
+              <Table className={`mt-10`}>
+                      <TableHeader>
+                   <TableRow>
+                     <TableHead className="">Items</TableHead>
+                     <TableHead>Kind</TableHead>
+                     <TableHead>Visibility</TableHead>
+                     <TableHead className="">Created</TableHead>
+                   </TableRow>
+                 </TableHeader>
+        
+                   {
+                     data?.folder?.child?.map?.((data,i)=>{
+                       return(
      
-            //         <TableBody >
+                    <TableBody >
                   
-            //          <TableRow key={i} className={`cursor-pointer`} onClick={()=>{
-            //            data?.kind=="board"?router.push(`/boards/${data?._id}`):router.push(`/docoment/${data?._id}`)
-            //          }}>
-            //            <TableCell className="font-medium">{data.name}</TableCell>
+                     <TableRow key={i} className={`cursor-pointer`} onClick={()=>{
+                      //  data?.kind=="board"?router.push(`/singlefolder/${data?.subparent}`):router.push(`/docoment/${data?._id}`)
+                        router.push(`/singlefolder/${params?.id?.split("-")[0]+"-"+data?._id?.toString()}`)
+                        console.log("faiz")
+                     }} >
+                       <TableCell className="font-medium flex items-center gap-x-3"><Folder className='text-yellow-500'/>{data.name}</TableCell>
                      
-            //            <TableCell className=" cursor-pointer">{data?.kind}</TableCell>
-            //            <TableCell className=" cursor-pointer">Private</TableCell>
-            //            <TableCell className=" cursor-pointer">{moment(data?.createdAt).subtract().calendar()}</TableCell>
-            //          </TableRow>
+                       <TableCell className=" cursor-pointer">Folder</TableCell>
+                       <TableCell className=" cursor-pointer">Private</TableCell>
+                       <TableCell className=" cursor-pointer">{moment(data?.createdAt).subtract().calendar()}</TableCell>
+                     </TableRow>
                  
-            //      </TableBody>
-            //            )
-            //          })
-            //        }
-            //        {/* </div> */}
-            //        </Table>
+                 </TableBody>
+                       )
+                     })
+                   }
+                  
+                   {
+                     data?.folder?.boards?.map?.((data,i)=>{
+                       return(
+     
+                    <TableBody >
+                  
+                     <TableRow key={i} className={`cursor-pointer`} onClick={()=>{
+                      //  data?.kind=="board"?router.push(`/singlefolder/${data?.subparent}`):router.push(`/docoment/${data?._id}`)
+                        router.push(`/boards/${data?._id?.toString()}`)
+                        console.log("faiz")
+                     }} >
+                       <TableCell className="font-medium flex items-center gap-x-3"><File className=''/>{data.name}</TableCell>
+                     
+                       <TableCell className=" cursor-pointer">{data?.kind}</TableCell>
+                       <TableCell className=" cursor-pointer">Private</TableCell>
+                       <TableCell className=" cursor-pointer">{moment(data?.createdAt).subtract().calendar()}</TableCell>
+                     </TableRow>
+                 
+                 </TableBody>
+                       )
+                     })
+                   }
+                   {
+                     data?.folder?.docoments?.map?.((data,i)=>{
+                       return(
+     
+                    <TableBody >
+                  
+                     <TableRow key={i} className={`cursor-pointer`} onClick={()=>{
+                      //  data?.kind=="board"?router.push(`/singlefolder/${data?.subparent}`):router.push(`/docoment/${data?._id}`)
+                        router.push(`/docoment/${data?._id?.toString()}`)
+                        console.log("faiz")
+                     }} >
+                       <TableCell className="font-medium flex items-center gap-x-3"><File className=''/>{data.name}</TableCell>
+                     
+                       <TableCell className=" cursor-pointer">{data?.kind}</TableCell>
+                       <TableCell className=" cursor-pointer">Private</TableCell>
+                       <TableCell className=" cursor-pointer">{moment(data?.createdAt).subtract().calendar()}</TableCell>
+                     </TableRow>
+                 
+                 </TableBody>
+                       )
+                     })
+                   }
+                  
+                   </Table>
                    }
         </div>
        </div>

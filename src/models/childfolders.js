@@ -16,7 +16,14 @@ let folderSchema=new mongoose.Schema({
         type:mongoose.Schema.Types.ObjectId,
         ref:"user"
     },
-
+     parent:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"folder"
+     },
+     subparent:{
+        type:mongoose.Types.ObjectId,
+        ref:"childfolder"
+     },
     child:[{
         type:mongoose.Schema.Types.ObjectId,
         ref:"childfolder"

@@ -5,7 +5,7 @@ import { Input } from '../ui/input'
 import { Button } from '../ui/button'
 import { useCreatedocomentMutation, useCreatefolderMutation, useSendEmailForAddMemberMutation } from '@/Config/redux/api'
 import * as DialogPrimitive from "@radix-ui/react-dialog"
-function CreateFolder({id}) {
+function CreateFolder({id,parentFolderID}) {
 
     let [createFolderFnc,{data:createFolderData}]=useCreatefolderMutation()
     let [name,setname]=useState("")
@@ -17,7 +17,7 @@ function CreateFolder({id}) {
        
           <div>
             
-             <span className='text-[13px] font-semibold' >Create Folder</span>
+             <span className='text-[13px] font-semibold ' >Create Folder</span>
           </div>
           
         </DialogTrigger>
@@ -25,7 +25,7 @@ function CreateFolder({id}) {
           <DialogHeader>
             <DialogTitle>
               <div className='flex items-center justify-between'>
-             <h3 className='py-3 font-bold'>Create Folder</h3>
+             <h3 className='py-3 font-bold '>Create Folder</h3>
           
            </div>
             </DialogTitle>
@@ -51,6 +51,7 @@ function CreateFolder({id}) {
                   let form=new FormData()
                   form.append("name",name)
                   form?.append("id",id)
+                  form?.append("parentFolderID",parentFolderID)
                     createFolderFnc(form)
                  }}>Create</Button>
                </DialogClose>

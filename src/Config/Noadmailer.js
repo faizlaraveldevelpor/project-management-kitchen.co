@@ -1,6 +1,6 @@
 import noadmailer from 'nodemailer'
 
-export let NoadMailer=(name,message,email,id)=>{
+export let NoadMailer=(name,message,email,id,maleSenderUserID)=>{
     let Transport=noadmailer.createTransport({
         port:'465',
         host: "smtp.gmail.com",
@@ -17,7 +17,7 @@ export let NoadMailer=(name,message,email,id)=>{
     text: message + " | Sent from: " + process.env.MAIL,
     html: `<div>${message}</div><p>Sent from:
     ${process.env.MAIL}</p>
-    <a href='http://localhost:3000/api/addmember?email=${id}'>
+    <a href='http://localhost:3000/api/addmember?id=${id}&maleSenderUserID=${maleSenderUserID}'>
     Confirm
     </a>
     `,

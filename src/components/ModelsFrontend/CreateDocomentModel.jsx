@@ -5,7 +5,7 @@ import { Input } from '../ui/input'
 import { Button } from '../ui/button'
 import { useCreatedocomentMutation, useSendEmailForAddMemberMutation } from '@/Config/redux/api'
 
-function CreateDocomentModel() {
+function CreateDocomentModel({folderID}) {
   let [CreateDocomentFnc,{data}]=useCreatedocomentMutation()
     let [SendEmailForAddMemmberFnc,{data:SendEmailForAddMemmber}]=useSendEmailForAddMemberMutation()
     let [name,setname]=useState("")
@@ -50,6 +50,7 @@ This dialog allows the user to enter the name of a new document to be created. I
                  <Button className={` mb-4 cursor-pointer`} onClick={()=>{
                   let form=new FormData()
                   form.append("name",name)
+                  form.append("folderID",folderID)
                     CreateDocomentFnc(form)
                  }}>Create</Button>
                </DialogClose>

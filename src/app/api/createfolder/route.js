@@ -18,7 +18,8 @@ export async function POST(req) {
     
    
     if (form.get("id")!=="undefined") {
-            let folder= await childFolderModel.create({name:form.get("name"),creater:cookieCompare.id})
+      
+            let folder= await childFolderModel.create({name:form.get("name"),creater:cookieCompare.id,subparent:form.get("id"),parent:form.get("parentFolderID")})
         await FolderModel.findByIdAndUpdate(form.get("id"),{$push:{child:folder?._id}},{new:true})
         await childFolderModel.findByIdAndUpdate(form.get("id"),{$push:{child:folder?._id}},{new:true})
              return NextResponse.json({success:false,"message":"folder created successfully"})

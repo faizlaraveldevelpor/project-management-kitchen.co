@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/dialog"
 
 
-function CreateBoardModule() {
+function CreateBoardModule({folderID}) {
    let LoginUser=useSelector((state)=>state?.UserSlice?.LoginUserInitialState)
 console.log(LoginUser);
 
@@ -33,6 +33,7 @@ console.log(LoginUser);
      let Form=new FormData()
      Form.append("name",BoardData?.name)
      Form.append("workspaceid",BoardData?.workSpaceId)
+     Form.append("folderID",folderID)
      CreateBoardApiFnc(Form)
     
     

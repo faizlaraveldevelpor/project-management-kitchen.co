@@ -103,7 +103,7 @@ console.log(data
             
             return(
               <div className='cursor-pointer border w-fit px-10 flex justify-center items-center hover:scale-[1.1] hover:duration-300 not-hover:duration-300 hover:shadow-yellow-600 h-[90px] rounded-lg  shadow-sm'>
-            <Link href={`singlefolder/${data?._id}`}>
+            <Link href={`/singlefolder/${data?._id+"-"+data?._id?.toString()}`}>
               <span className='flex flex-col gap-y-1 font-semibold '>
                 <Container className='size-8 text-yellow-500'/>
                 <p>{data?.name}</p>

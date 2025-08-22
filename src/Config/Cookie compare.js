@@ -3,6 +3,9 @@ import JWT from 'jsonwebtoken'
 export let cookieCheck=async()=>{
      let CookieCheck=await cookies()
    let cookieGet= CookieCheck.get("user")
+   if (!cookieGet) {
+    return "your are not login"
+   }
    if (cookieGet?.name=="user") {
     if (!cookieGet?.value) {
         return "your are not login"

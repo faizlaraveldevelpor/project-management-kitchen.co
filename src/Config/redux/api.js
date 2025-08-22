@@ -444,9 +444,18 @@ export const UserApi = createApi({
       }),
       
     }),
+    singlefolder: build.mutation({
+      query: (data) => ({
+        url:`singlefolder`,
+        method:"POST",
+        body:data
+        
+      }),
+      
+    }),
     
   }),
 })
 
 
-export const { useRegisterUserMutation,useWorkSpacecreateMutation,useLoginUserMutation,useWorkSpaceGetQuery,useCreateBoardMutation,useGetBoardMutation,useCreateTodoMutation,useGetTodosMutation,useCreateTaskNameMutation,useGetTaskNameMutation,useCreateProcessMutation,useGetProcessMutation,useCreateDoneMutation,useGetDoneMutation,useAddLabelsMutation,useDeleteLabelsMutation,useAddTodoLabelMutation,useDeleteTodoLabelMutation,useAddprocessLabelMutation,useDeleteProcessLabelMutation,useAddDoneLabelMutation,useDelteDoneLabelMutation,useTasknameUpdateMutation,useTodoUpdateMutation,useProcessUpdateMutation,useDoneUpdateMutation,useDeleteTasknameMutation,useDeleteTodoMutation,useDeleteProcessMutation,useDeleteDoneMutation,useLogoutUserMutation,useSendEmailForAddMemberMutation,useAddEditororViewerMutation,useGetBoardmemberMutation,useDeleteBoardmemberMutation,useDeleteBoardMutation,useBoardNameChangeMutation,useCreatedocomentMutation,useRecentItemsQuery,useUpdateDocomentMutation,useGetDocomentMutation,useDeleteDocomentMutation,useAddmemberDocomentMutation,useDocomentMemberDeleteMutation,useDocomentNameUpdateMutation,useAlldocomentgetMutation,useCreatefolderMutation,useGetfoldersQuery} = UserApi
+export const { useRegisterUserMutation,useWorkSpacecreateMutation,useLoginUserMutation,useWorkSpaceGetQuery,useCreateBoardMutation,useGetBoardMutation,useCreateTodoMutation,useGetTodosMutation,useCreateTaskNameMutation,useGetTaskNameMutation,useCreateProcessMutation,useGetProcessMutation,useCreateDoneMutation,useGetDoneMutation,useAddLabelsMutation,useDeleteLabelsMutation,useAddTodoLabelMutation,useDeleteTodoLabelMutation,useAddprocessLabelMutation,useDeleteProcessLabelMutation,useAddDoneLabelMutation,useDelteDoneLabelMutation,useTasknameUpdateMutation,useTodoUpdateMutation,useProcessUpdateMutation,useDoneUpdateMutation,useDeleteTasknameMutation,useDeleteTodoMutation,useDeleteProcessMutation,useDeleteDoneMutation,useLogoutUserMutation,useSendEmailForAddMemberMutation,useAddEditororViewerMutation,useGetBoardmemberMutation,useDeleteBoardmemberMutation,useDeleteBoardMutation,useBoardNameChangeMutation,useCreatedocomentMutation,useRecentItemsQuery,useUpdateDocomentMutation,useGetDocomentMutation,useDeleteDocomentMutation,useAddmemberDocomentMutation,useDocomentMemberDeleteMutation,useDocomentNameUpdateMutation,useAlldocomentgetMutation,useCreatefolderMutation,useGetfoldersQuery,useSinglefolderMutation} = UserApi
