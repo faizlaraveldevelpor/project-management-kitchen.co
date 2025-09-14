@@ -454,8 +454,45 @@ export const UserApi = createApi({
       
     }),
     
+    folderDelete: build.mutation({
+      query: (data) => ({
+        url:`deletefolder`,
+        method:"DELETE",
+        body:data
+        
+      }),
+      
+    }),
+    FolderNameUpdate: build.mutation({
+      query: (data) => ({
+        url:`foldernameupdate`,
+        method:"PUT",
+        body:data
+        
+      }),
+      
+    }),
+    AddmemberInFolder: build.mutation({
+      query: (data) => ({
+        url:`addmemberFolder`,
+        method:"POST",
+        body:data
+        
+      }),
+      
+    }),
+    DeletefolderMember: build.mutation({
+      query: (data) => ({
+        url:`deletefoldermember`,
+        method:"DELETE",
+        body:data
+        
+      }),
+      
+    }),
+    
   }),
 })
 
 
-export const { useRegisterUserMutation,useWorkSpacecreateMutation,useLoginUserMutation,useWorkSpaceGetQuery,useCreateBoardMutation,useGetBoardMutation,useCreateTodoMutation,useGetTodosMutation,useCreateTaskNameMutation,useGetTaskNameMutation,useCreateProcessMutation,useGetProcessMutation,useCreateDoneMutation,useGetDoneMutation,useAddLabelsMutation,useDeleteLabelsMutation,useAddTodoLabelMutation,useDeleteTodoLabelMutation,useAddprocessLabelMutation,useDeleteProcessLabelMutation,useAddDoneLabelMutation,useDelteDoneLabelMutation,useTasknameUpdateMutation,useTodoUpdateMutation,useProcessUpdateMutation,useDoneUpdateMutation,useDeleteTasknameMutation,useDeleteTodoMutation,useDeleteProcessMutation,useDeleteDoneMutation,useLogoutUserMutation,useSendEmailForAddMemberMutation,useAddEditororViewerMutation,useGetBoardmemberMutation,useDeleteBoardmemberMutation,useDeleteBoardMutation,useBoardNameChangeMutation,useCreatedocomentMutation,useRecentItemsQuery,useUpdateDocomentMutation,useGetDocomentMutation,useDeleteDocomentMutation,useAddmemberDocomentMutation,useDocomentMemberDeleteMutation,useDocomentNameUpdateMutation,useAlldocomentgetMutation,useCreatefolderMutation,useGetfoldersQuery,useSinglefolderMutation} = UserApi
+export const { useRegisterUserMutation,useWorkSpacecreateMutation,useLoginUserMutation,useWorkSpaceGetQuery,useCreateBoardMutation,useGetBoardMutation,useCreateTodoMutation,useGetTodosMutation,useCreateTaskNameMutation,useGetTaskNameMutation,useCreateProcessMutation,useGetProcessMutation,useCreateDoneMutation,useGetDoneMutation,useAddLabelsMutation,useDeleteLabelsMutation,useAddTodoLabelMutation,useDeleteTodoLabelMutation,useAddprocessLabelMutation,useDeleteProcessLabelMutation,useAddDoneLabelMutation,useDelteDoneLabelMutation,useTasknameUpdateMutation,useTodoUpdateMutation,useProcessUpdateMutation,useDoneUpdateMutation,useDeleteTasknameMutation,useDeleteTodoMutation,useDeleteProcessMutation,useDeleteDoneMutation,useLogoutUserMutation,useSendEmailForAddMemberMutation,useAddEditororViewerMutation,useGetBoardmemberMutation,useDeleteBoardmemberMutation,useDeleteBoardMutation,useBoardNameChangeMutation,useCreatedocomentMutation,useRecentItemsQuery,useUpdateDocomentMutation,useGetDocomentMutation,useDeleteDocomentMutation,useAddmemberDocomentMutation,useDocomentMemberDeleteMutation,useDocomentNameUpdateMutation,useAlldocomentgetMutation,useCreatefolderMutation,useGetfoldersQuery,useSinglefolderMutation,useFolderDeleteMutation,useFolderNameUpdateMutation,useAddmemberInFolderMutation,useDeletefolderMemberMutation} = UserApi

@@ -27,7 +27,17 @@ let WorkSpaceSchema=new mongoose.Schema({
     someOneAddedYouDocoment:[{
         type:mongoose.Schema.Types.ObjectId,
         ref:"docoment"
-    }]
+    }],
+    someOneAddedYouFolder:[
+        
+     {
+    
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"folder"
+    }
+
+        
+    ]
 })
 mongoose.models={}
 export let WorkspaceModel=mongoose.model("workSpace",WorkSpaceSchema)

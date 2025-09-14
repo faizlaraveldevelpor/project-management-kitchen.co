@@ -4,6 +4,8 @@ import { BoardDoneModel } from "@/models/BoarddoneModel";
 import { BoardProcessModel } from "@/models/BoardProcess";
 import { BoardTaskName } from "@/models/BoardTask";
 import { BoardTodoModel } from "@/models/BoardTodo";
+import { childFolderModel } from "@/models/childfolders";
+import { FolderModel } from "@/models/folder";
 import { UserModel } from "@/models/UserModel";
 import { WorkspaceModel } from "@/models/WorkspaceModel";
 import { NextResponse } from "next/server";
@@ -44,8 +46,16 @@ export async function GET(request) {
   { path: "viewer" },
 
 ]
-  }
+  },
+ 
 
- })
+ }).populate({
+  path:"workSpace",
+  populate:{
+path:"someOneAddedYouFolder",
+  }
+    
+//  
+  })
   return NextResponse.json({success:true,"message":"workspace get",workSpace})
 }

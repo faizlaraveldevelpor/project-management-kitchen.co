@@ -25,7 +25,7 @@ function AllModels({children}) {
 
         {/* </div> */} 
         
-        <div className={`absolute top-28 z-50 left-60 ${featureCreateUseslector==true?"block":"hidden"}`}>
+        <div className={`absolute z-50 top-28 left-48  ${featureCreateUseslector==true?"block":"hidden"}`}>
             <CreateFeaturesModel/>
 
         </div>

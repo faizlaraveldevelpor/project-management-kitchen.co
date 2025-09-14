@@ -27,7 +27,11 @@ let folderSchema=new mongoose.Schema({
     child:[{
         type:mongoose.Schema.Types.ObjectId,
         ref:"childfolder"
-    }]
+    }],
+    member:[{
+            type:mongoose.Schema.Types.ObjectId,
+            ref:"user"
+        }]
 },{timestamps:true})
 mongoose.models={}
 export let childFolderModel=mongoose.model("childfolder",folderSchema)

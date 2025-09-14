@@ -12,7 +12,7 @@ function CreateFeaturesModel() {
   // let [CreateBoardFnc,{data}]=useCreateBoardMutation()
 let dispatch=useDispatch()
   return (
-    <div className='border bg-white w-[300px] px-3'>
+    <div className='border bg-white w-[200px] px-3'>
         <div className='flex justify-between border-b py-1'>
             <h3 className='font-semibold'>Create</h3>
             <h3 className={`hover:bg-gray-100 rounded-md w-[30px] text-center cursor-pointer `} onClick={()=>dispatch(FeaturesCreateModuleFnc(false))}>X</h3>
@@ -24,10 +24,10 @@ let dispatch=useDispatch()
                     } }>
            
            <div className='flex flex-col '>
-             <span className='hover:bg-gray-100 w-[280px] py-1 px-1'><CreateBoardModule /></span>
-            <span className='hover:bg-gray-100 w-[280px] py-1 px-1'><AddMemberModel /></span>
-            <span className='hover:bg-gray-100 w-[280px] py-1 px-1'><CreateDocomentModel /></span>
-            <span className='hover:bg-gray-100 w-[280px] py-1 px-1'><CreateFolder/></span>
+             <span className='hover:bg-gray-100 w-[180px] py-1 px-1'><CreateBoardModule /></span>
+            <span className='hover:bg-gray-100 w-[180px] py-1 px-1'><AddMemberModel /></span>
+            <span className='hover:bg-gray-100 w-[180px] py-1 px-1'><CreateDocomentModel /></span>
+            <span className='hover:bg-gray-100 w-[180px] py-1 px-1'><CreateFolder/></span>
            </div>
             
             

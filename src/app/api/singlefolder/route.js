@@ -12,9 +12,9 @@ export async function POST(req) {
     
     
     
-     let folder=await FolderModel.findById(form.get("id")).populate({path:"child"}).populate({path:"boards"}).populate({path:"docoments"})
+     let folder=await FolderModel.findById(form.get("id")).populate({path:"child"}).populate({path:"boards"}).populate({path:"docoments"}).populate({path:"member"})
      if (folder==null) {
-        let folder=await childFolderModel.findById(form.get("id")).populate({path:"child"}).populate({path:"boards"}).populate({path:"docoments"})
+        let folder=await childFolderModel.findById(form.get("id")).populate({path:"child"}).populate({path:"boards"}).populate({path:"docoments"}).populate({path:"member"})
         return NextResponse.json({success:true,"message":"id not found",folder})
      }
      
